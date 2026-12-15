@@ -1,0 +1,119 @@
+{
+  "id": "root",
+  "type": "column",
+  "title": "Tron Legacy",
+  "preview": "layouts/tron.svg",
+  "theme": "tron",
+  "titlebar": "none",
+  "traffic_lights": [16, 20],
+  "background": { "image": "mods/tron-hud/img/grid.jpg", "fit": "cover" },
+  "ui_font": "Rajdhani",
+  "font": "JetBrains Mono",
+  "font_size": 13.5,
+  "terminal_padding": [8, 14],
+  "terminal_opacity": 0.7,
+  "resizable": false,
+  "children": [
+    {
+      "id": "tron-top",
+      "type": "block",
+      "size": { "px": 56 },
+      "window_drag": true,
+      "content": { "mod": "tron-hud", "props": { "role": "top" } }
+    },
+    {
+      "id": "grid",
+      "type": "row",
+      "gap": 10,
+      "padding": [10, 10],
+      "resizable": true,
+      "divider": { "width": 0, "color": "#00000000", "hover": "accent" },
+      "children": [
+        {
+          "id": "sidebar",
+          "type": "column",
+          "size": { "px": 280 },
+          "min": 200,
+          "max": 460,
+          "background": "#010b10d9",
+          "border": { "width": 1, "color": "#1d7f94" },
+          "divider": { "width": 1, "color": "#0f4a5a", "hover": "accent", "active": "accent" },
+          "children": [
+            {
+              "id": "disc",
+              "type": "block",
+              "size": { "px": 156 },
+              "window_drag": true,
+              "content": { "mod": "tron-hud", "props": { "role": "disc" } }
+            },
+            {
+              "id": "spaces",
+              "type": "block",
+              "size": { "weight": 1 },
+              "content": { "mod": "sheet-side", "props": { "part": "spaces" } }
+            },
+            {
+              "id": "agents",
+              "type": "block",
+              "min": 40,
+              "size": { "weight": 1.2 },
+              "content": { "mod": "sheet-side", "props": { "part": "agents" } }
+            }
+          ]
+        },
+        {
+          "id": "main",
+          "type": "block",
+          "content": {
+            "tab": "active",
+            "pane": {
+              "gap": 10,
+              "background": "#00050866",
+              "border": { "width": 1, "color": "#14687a" },
+              "focus": { "width": 2, "color": "#6ff6ff" },
+              "veil": 0.25,
+              "lone": true,
+              "header": {
+                "content": { "mod": "tron-hud", "props": { "role": "pane" } },
+                "height": 28,
+                "position": "top",
+                "reveal": "always"
+              }
+            }
+          }
+        },
+        {
+          "id": "space-side",
+          "type": "block",
+          "size": { "px": 310 },
+          "min": 240,
+          "max": 480,
+          "background": "#010b10e6",
+          "border": { "width": 1, "color": "#1d7f94" },
+          "content": { "mod": "mm-space" }
+        }
+      ]
+    },
+    {
+      "id": "tron-bottom",
+      "type": "row",
+      "background": "#000306d9",
+      "border": { "width": 1, "color": "#6ff6ff55" },
+      "size": { "px": 30 },
+      "resizable": false,
+      "children": [
+        {
+          "id": "tron-status",
+          "type": "block",
+          "content": { "mod": "tron-hud", "props": { "role": "status" } }
+        },
+        {
+          "id": "usage",
+          "type": "block",
+          "size": { "px": 420 },
+          "content": { "mod": "mm-usage" }
+        }
+      ]
+    }
+  ]
+}
